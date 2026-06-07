@@ -1,0 +1,38 @@
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Local datasets, embeddings, and downloaded assets
+data/
+
+# Generated model checkpoints and tensor artifacts
+checkpoints/
+results/**/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Large dataset/archive formats
+*.parquet
+*.arrow
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/

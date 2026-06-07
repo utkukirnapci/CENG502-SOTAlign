@@ -1,0 +1,56 @@
+{
+  "heldout_cc3m": {
+    "cca_teacher": {
+      "i2t_r@1": 0.1218,
+      "t2i_r@1": 0.1068,
+      "mean_r@1": 0.1143,
+      "i2t_r@5": 0.2653,
+      "t2i_r@5": 0.2402,
+      "mean_r@5": 0.2528,
+      "i2t_r@10": 0.3447,
+      "t2i_r@10": 0.3165,
+      "mean_r@10": 0.3306
+    },
+    "sotalign": {
+      "i2t_r@1": 0.1407,
+      "t2i_r@1": 0.1376,
+      "mean_r@1": 0.1392,
+      "i2t_r@5": 0.2982,
+      "t2i_r@5": 0.2939,
+      "mean_r@5": 0.2961,
+      "i2t_r@10": 0.3851,
+      "t2i_r@10": 0.3764,
+      "mean_r@10": 0.3807
+    }
+  },
+  "coco_val2014_grouped": {
+    "cca_teacher": {
+      "i2t_r@1": 0.1152,
+      "t2i_r@1": 0.0661,
+      "mean_r@1": 0.0907,
+      "i2t_r@5": 0.2586,
+      "t2i_r@5": 0.1571,
+      "mean_r@5": 0.2079,
+      "i2t_r@10": 0.3410,
+      "t2i_r@10": 0.2161,
+      "mean_r@10": 0.2786
+    },
+    "sotalign": {
+      "i2t_r@1": 0.1301,
+      "t2i_r@1": 0.0861,
+      "mean_r@1": 0.1081,
+      "i2t_r@5": 0.2852,
+      "t2i_r@5": 0.1999,
+      "mean_r@5": 0.2426,
+      "i2t_r@10": 0.3754,
+      "t2i_r@10": 0.2709,
+      "mean_r@10": 0.3232
+    }
+  },
+  "notes": {
+    "image_encoder": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "text_encoder": "Qwen/Qwen3-Embedding-4B",
+    "cc3m_embeddings": "data/embeddings/cc3m_train_qwen4b_merged.pt",
+    "coco_embeddings": "data/embeddings/coco_val2014_qwen4b_fixed.pt"
+  }
+}

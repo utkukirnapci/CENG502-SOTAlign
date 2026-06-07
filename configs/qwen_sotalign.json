@@ -1,0 +1,20 @@
+{
+  "teacher": "cca",
+  "steps": 2000,
+  "batch_size": 16384,
+  "paired_batch_size": 4096,
+  "embedding_device": "cpu",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.00001,
+  "optimizer": "lion",
+  "cosine_schedule": true,
+  "alpha": 0.0001,
+  "klot_epsilon": 0.05,
+  "klot_target_epsilon": 0.01,
+  "sinkhorn_iterations": 100,
+  "cca_regularization": 0.001,
+  "device": "cuda",
+  "log_every": 100,
+  "progress_every": 1,
+  "shared_dim": 1024
+}
