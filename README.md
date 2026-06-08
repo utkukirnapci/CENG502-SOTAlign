@@ -43,7 +43,7 @@ results/
 comparison between the CCA teacher and SOTAlign on held-out CC3M and fixed COCO.
 
 `results/table1_qwen4b/table1_supported.csv` contains the currently completed
-Table 1 rows. This file contains the CCA teacher column.
+supported Table 1 rows for the CCA and Procrustes teachers.
 
 ## Method Summary
 
@@ -718,31 +718,36 @@ These results support the expected behavior of the method: the CCA teacher
 already gives a meaningful alignment, and SOTAlign improves it by using unpaired
 data through the regularization objective.
 
-### Partial Table 1 Results
+### Table 1 Results
 
-The current completed Table 1 run contains the CCA teacher column only. The
-script stores recall values as fractions.
+The completed supported Table 1 run contains the CCA and Procrustes teacher
+columns. The script stores recall values as fractions.
 
 | Teacher | Divergence | Mean R@1 | I2T R@1 | T2I R@1 |
 |---|---:|---:|---:|---:|
+| Procrustes | None | 0.0664 | 0.0844 | 0.0483 |
+| Procrustes | CKA | 0.0471 | 0.0572 | 0.0369 |
+| Procrustes | InfoNCE | 0.0470 | 0.0572 | 0.0369 |
+| Procrustes | KLOT | 0.0471 | 0.0573 | 0.0370 |
 | CCA | None | 0.0672 | 0.0852 | 0.0491 |
 | CCA | CKA | 0.0647 | 0.0792 | 0.0502 |
 | CCA | InfoNCE | 0.0647 | 0.0792 | 0.0502 |
 | CCA | KLOT | 0.0647 | 0.0792 | 0.0502 |
 
-The validation run and the partial Table 1 run show complementary behavior. In
-the larger 100k/500k validation setting, SOTAlign improves over the CCA teacher
-on both held-out CC3M and COCO. In the smaller Table 1 CCA-column setting,
-however, the linear CCA teacher (`None`) is slightly stronger than the
-semi-supervised regularized rows. Among the three regularizers, KLOT is
-marginally the best, but the differences between KLOT, CKA, and InfoNCE are
+The validation run and Table 1 show complementary behavior. In the larger
+100k/500k validation setting, SOTAlign improves over the CCA teacher on both
+held-out CC3M and COCO. In the smaller Table 1 setting, however, the linear
+teacher baselines (`None`) are stronger than the semi-supervised regularized
+rows for both CCA and Procrustes. Among regularized rows, KLOT is marginally the
+best for both teachers, but the differences between KLOT, CKA, and InfoNCE are
 extremely small at the displayed precision.
 
-This partial Table 1 result does not yet reproduce the paper's Table 1 trend,
+This supported Table 1 result does not yet reproduce the paper's Table 1 trend,
 where CCA + KLOT is the strongest row. The discrepancy should be discussed
 alongside the successful validation result. Possible explanations include the
-use of Qwen3-Embedding-4B instead of NV-Embed-v2, and the lack of hyperparameter 
-tuning for `alpha`, KLOT epsilon values, and batch budgets under this encoder pair.
+use of Qwen3-Embedding-4B instead of NV-Embed-v2, the smaller Table 1 bundle and 
+the lack of hyperparameter tuning for `alpha`, KLOT epsilon values, and batch 
+budgets under this encoder pair.
 
 ## Result Reporting
 
